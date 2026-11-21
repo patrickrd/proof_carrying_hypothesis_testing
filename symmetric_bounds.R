@@ -1,4 +1,4 @@
-# symmetric_bounds.R -- the sign-symmetry certificate (symmetric_case.tex, Theorem "sym")
+# symmetric_bounds.R -- the sign-symmetry certificate
 # evaluated on every dataset in the exhibit, well-specified and misspecified, homogeneous
 # magnitude profile (m_i = 1). Bound (conditional on m):
 #   P(|T| >= t) <= 2 exp(-c^2 t^2 / 2)                              [numerator, Efron/Hoeffding]
@@ -16,8 +16,7 @@ dd <- "dataset_story_data/"
 designs <- list()
 add <- function(name, X, y, a, curv) designs[[name]] <<- list(X=as.matrix(X), y=y, a=a, curv=curv)
 data(cars); add("cars", cbind(1,cars$speed), cars$dist, c(0,1), cars$speed^2)
-data(hubble); hb <- hubble[-c(3,15),]; add("hubble_teach", cbind(1,hb$x), hb$y, c(0,1), hb$x^2)
-h29 <- read.csv(paste0(dd,"hubble1929.csv")); add("Hubble1929", cbind(1,h29$r), h29$v, c(0,1), h29$r^2)
+data(hubble); hb <- hubble[-c(3,15),]; add("Hubble", cbind(1,hb$x), hb$y, c(0,1), hb$x^2)
 data(Galton); add("Galton_slope0", cbind(1,Galton$parent), Galton$child, c(0,1), Galton$parent^2)
 add("Galton_slope1", cbind(1,Galton$parent), Galton$child-Galton$parent, c(0,1), Galton$parent^2)
 data(Boston); Xb <- as.matrix(cbind(1, Boston[,setdiff(names(Boston),"medv")]))
@@ -69,13 +68,13 @@ sym_cert <- function(X, a, t, curv=NULL, misspec=FALSE) {
 }
 
 ## reported p and BE well-spec/misspec (from the exhibit, for comparison)
-reported <- c(cars=1.5e-12,hubble_teach=3.0e-10,Hubble1929=4.5e-6,Galton_slope0=1.7e-49,
+reported <- c(cars=1.5e-12,Hubble=3.0e-10,Galton_slope0=1.7e-49,
  Galton_slope1=3.4e-17,Boston_nox=4.3e-6,Mincer_educ=8.8e-32,CardKrueger=1.8e-2,
  ReinhartRogoff=4.2e-6,GISTEMP=1.2e-29,Moore=1.9e-42,Chinchilla=1.9e-121)
-be_well <- c(cars=0.40,hubble_teach=0.89,Hubble1929=1,Galton_slope0=0.020,Galton_slope1=0.038,
+be_well <- c(cars=0.40,Hubble=0.89,Galton_slope0=0.020,Galton_slope1=0.038,
  Boston_nox=0.80,Mincer_educ=0.063,CardKrueger=0.42,ReinhartRogoff=0.23,GISTEMP=0.14,
  Moore=0.22,Chinchilla=0.092)
-be_mis <- c(cars=0.89,hubble_teach=1,Hubble1929=1,Galton_slope0=0.043,Galton_slope1=0.071,
+be_mis <- c(cars=0.89,Hubble=1,Galton_slope0=0.043,Galton_slope1=0.071,
  Boston_nox=1,Mincer_educ=0.13,CardKrueger=0.60,ReinhartRogoff=0.33,GISTEMP=0.36,
  Moore=0.68,Chinchilla=0.23)
 

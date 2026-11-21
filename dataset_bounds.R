@@ -1,5 +1,5 @@
 # dataset_bounds.R -- certified p-value bounds via the BE + variance-estimation route
-# (the formulas machine-checked in linear-model-lean-quantitative, Ols/FiniteN.lean),
+# (the formulas machine-checked in lean/Ols/FiniteN.lean),
 # evaluated on real datasets under favourable assumption settings:
 #   r = s_max/s_min = 1 (homoscedastic), Gaussian moment ratios (kappa = 3,
 #   E|e|^3 = sqrt(8/pi) sigma^3), no misspecification allowance (C_r = 0, so u = 0, rho_d = 0).
@@ -12,7 +12,7 @@
 # eta from Berry-Esseen for the plain weighted sum Z = sum gam_i eps_i / sqrt(nu):
 #   uniform:    |F - Phi| <= Cu * rho_n,          Cu = 0.5583 (Shevtsova 2013, non-iid)
 #   nonuniform: |F - Phi| <= Cnu * rho_n/(1+|z|)^3, Cnu = 31.935 (Paditz, non-iid)
-#   in-repo certified today: Cu = 30 (BerryEsseen.lean placeholder).
+#   certified in this repository: Cu = 30 (BerryEsseen.lean placeholder).
 #   rho_n = sqrt(8/pi) * sum|gam|^3 / (sum gam^2)^{3/2}   [Gaussian third-moment ratio, r = 1]
 
 certified <- function(X, a, t0, d = NULL, kappa = 3, b3ratio = sqrt(8/pi),
@@ -35,7 +35,7 @@ certified <- function(X, a, t0, d = NULL, kappa = 3, b3ratio = sqrt(8/pi),
 
   etas <- list(
     none     = function(z) 0,                            # normality of Z granted
-    repo30   = function(z) 30 * rho_n,                   # certified in-repo today
+    repo30   = function(z) 30 * rho_n,                   # certified in this repository
     best_u   = function(z) 0.5583 * rho_n,               # best published uniform
     best_unu = function(z) rho_n * pmin(0.5583, 31.935 / (1 + abs(z))^3) # headline
   )

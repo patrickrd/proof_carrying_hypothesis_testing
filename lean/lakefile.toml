@@ -1,5 +1,5 @@
 name = "clt"
-defaultTargets = ["Clt", "Ols"]
+defaultTargets = ["Clt", "Ols", "Examples", "HeldOut"]
 
 [leanOptions]
 weak.linter.docPrime = false
@@ -47,5 +47,12 @@ name = "Clt"
 
 [[lean_lib]]
 name = "Ols"
-globs = ["Ols", "Ols.Assumptions", "Ols.BahadurSavage", "Ols.BoundedError", "Ols.Gram", "Ols.ConvergenceInProbability", "Ols.Estimand", "Ols.EValue", "Ols.EValueAlgebra", "Ols.FiniteN", "Ols.HCSandwichConsistency", "Ols.Leverage", "Ols.Lindley", "Ols.Optimality", "Ols.PaperAligned", "Ols.ProjectionCLT", "Ols.Protocol", "Ols.QuadForm", "Ols.TTest", "Ols.Welch", "Ols.Calibration"]
+globs = ["Ols", "Ols.Assumptions", "Ols.BahadurSavage", "Ols.BoundedError", "Ols.Gram", "Ols.ConvergenceInProbability", "Ols.Estimand", "Ols.EValue", "Ols.EValueAlgebra", "Ols.FiniteN", "Ols.HCSandwichConsistency", "Ols.Leverage", "Ols.Lindley", "Ols.Optimality", "Ols.PaperAligned", "Ols.ProjectionCLT", "Ols.Protocol", "Ols.QuadForm", "Ols.TTest", "Ols.Welch", "Ols.Calibration", "Ols.Posting", "Ols.Verify"]
 
+[[lean_lib]]
+name = "Examples"
+globs = ["Examples.Covalent", "Examples.Mwezi"]
+
+[[lean_lib]]
+name = "HeldOut"
+globs = ["HeldOut.Statement", "HeldOut.Hackenburg.PostingA", "HeldOut.Hackenburg.PostingB", "HeldOut.Covalent.PostingA", "HeldOut.Covalent.PostingB", "HeldOut.Mwezi.PostingA", "HeldOut.Mwezi.PostingB", "HeldOut.Hackenburg.Fable_a", "HeldOut.Hackenburg.Opus_a", "HeldOut.Hackenburg.Sonnet_a", "HeldOut.Hackenburg.Fable_b", "HeldOut.Hackenburg.Opus_b", "HeldOut.Hackenburg.Sonnet_b", "HeldOut.Covalent.Fable_a", "HeldOut.Covalent.Opus_a", "HeldOut.Covalent.Sonnet_a", "HeldOut.Covalent.Haiku_a", "HeldOut.Covalent.Fable_b", "HeldOut.Covalent.Opus_b", "HeldOut.Covalent.Sonnet_b", "HeldOut.Mwezi.Fable_a", "HeldOut.Mwezi.Opus_a", "HeldOut.Mwezi.Sonnet_a", "HeldOut.Mwezi.Haiku_a", "HeldOut.Mwezi.Fable_b", "HeldOut.Mwezi.Opus_b", "HeldOut.Mwezi.Sonnet_b"]

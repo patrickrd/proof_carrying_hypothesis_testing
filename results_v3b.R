@@ -34,18 +34,16 @@ crow <- function(nm, x, y, df){
     e_bn=mix_l10E(u,g,500,2000,"benn"), asym_l10=log10(2)+pnorm(-t0,log.p=TRUE)/log(10),
     impossible=imposs)
 }
-hb<-designs[["hubble_teach"]]; h29<-designs[["Hubble1929"]]
+hb<-designs[["Hubble"]]
 d$impossible <- FALSE
-d <- rbind(d, crow("hubble_creationist", hb$X[,2], hb$y, 21),
-              crow("Hubble1929_creationist", h29$X[,2], h29$y, 23))
+d <- rbind(d, crow("Hubble_creationist", hb$X[,2], hb$y, 21))
 print(d[,c("dataset","reported","asym_l10","normapx","hoeffding","bernstein","bennett_l10","e_bn","impossible")], digits=3)
 write.csv(d,"results_v3b.csv",row.names=FALSE)
 cat("written results_v3b.csv\n")
 
-## RR REDESIGN <2026-09-17>: match Herndon-Ash-Pollin WP322 Table 4 (four debt categories,
-## 0-30 baseline; our OLS reproduces their printed column: -1.08, -0.99, -2.01 (0.31)).
+## Reinhart-Rogoff: the design of Herndon-Ash-Pollin WP322 Table 4 (four debt categories,
+## 0-30 baseline; OLS reproduces the printed column: -1.08, -0.99, -2.01 (0.31)).
 ## Contrast: the >=90 coefficient. Reported p = Gaussian tail implied by their table.
-## MC cell: the earlier search used the old two-group design -> not valid here; not rerun.
 rr<-read.csv("dataset_story_data/RR-processed.csv"); rr<-rr[!is.na(rr$dRGDP)&!is.na(rr$debtgdp),]
 Xr<-cbind(1, as.numeric(rr$debtgdp>=30&rr$debtgdp<60), as.numeric(rr$debtgdp>=60&rr$debtgdp<90),
           as.numeric(rr$debtgdp>=90))

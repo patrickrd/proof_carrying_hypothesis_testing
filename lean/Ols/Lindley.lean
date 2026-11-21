@@ -21,7 +21,7 @@ and `π ≥ 1 − ε`. The engine is the sequence `Ȳₙ = μ₀ + λσ/√n`: a
 so `P` is constant, while `p₀(Ȳₙ) = √n · e^{−λ²/2}/√(2πσ²) → ∞` and `p₁(Ȳₙ) ≤ 1/(2l)` stays
 bounded, so `π → 1`. The proof below picks `λ` from `Φ(λ) → 1` and then an explicit `n`.
 
-See `LINDLEY_EVALUE.md` for the context and the working protocol.
+
 -/
 
 open MeasureTheory ProbabilityTheory Real Filter

@@ -17,7 +17,7 @@ Without any independence assumption — second moments only — the estimand
 * `integral_normSq_sub_mulVec` — `E‖y − Xβ‖² = ‖E y − Xβ‖² + ∑ᵢ Var(yᵢ)`;
 * `olsEstimand_optimal`, `olsEstimand_unique`.
 
-See `PROTOCOL.md`, Milestone D.
+
 -/
 
 open MeasureTheory ProbabilityTheory Matrix

@@ -1,7 +1,8 @@
 # cantelli_bounds.R
 # 24 Sep 2026: nonuniform Berry-Esseen constant changed from Paditz 1989 (31.935) to Shevtsova 2017 (21.82,
 #   general non-i.i.d. case; Inequalities and Extremal Problems in Probability and Statistics, ed. Pinelis, pp. 47-102),
-#   the best established value per Shevtsova arXiv:2001.01123 Table 1. Uniform constant 0.5583: Shevtsova 2013/2014. -- <2026-09-19> new misspecification-free normal-approximation bound
+#   the best established value per Shevtsova arXiv:2001.01123 Table 1. Uniform constant 0.5583: Shevtsova 2013/2014.
+# Misspecification-free normal-approximation bound
 # (the Cantelli derivation in the paper's appendix):
 #   P(|T_norm| >= t) <= 2{1-Phi(t s\theta)} + 2 rhobar min{0.5583, 21.82/(1+t s\theta)^3}
 #                        + term3(theta),   s\theta = sqrt(theta)
@@ -10,7 +11,7 @@
 #   a-(theta) = smin^2 sum_{c_j>=0} c_j + smax^2 sum_{c_j<0} c_j,  c_j = Q_jj - theta gam_j^2,
 #   Q = (I-H) diag(gam^2 d) (I-H), V0 = smax^4 {(k-1) sum Q_ii^2 + 2 sum_{i!=j} Q_ij^2},
 #   gmax = max gam_i^2 d_i, S = sqrt(sum Q_ii^2). Applicability: a-(theta) > 0 (auto for HC3).
-# Best-chance instantiation as before: smin = smax = 1 (equal variances), kappa = 3,
+# Best-chance instantiation: smin = smax = 1 (equal variances), kappa = 3,
 # b3 = sqrt(8/pi) (Gaussian moments). No misspecification tolerance (that is the point).
 # HC0 and HC3 both computed; t0 is the matching HC-studentised statistic.
 suppressMessages(source("conservative_bounds.R"))  # designs, hc0_t, strep/anorexia/SH0ES objects
@@ -83,9 +84,8 @@ rows[["anorexia"]] <- list(X = cbind(1, as.numeric(an$Treat == "FT")),
                            y = an$Postwt - an$Prewt, a = c(0, 1), v0 = 0)
 rows[["SH0ES"]] <- list(X = shoes$X, y = shoes$y, a = shoes$a, v0 = 5 * log10(67.36))
 v0c <- (1/(6000 * (60^2 * 24 * 365))) * 3.09e19
-hb <- designs[["hubble_teach"]]; h29 <- designs[["Hubble1929"]]
-rows[["hubble_creationist"]]   <- list(X = matrix(hb$X[, 2], ncol = 1), y = hb$y, a = 1, v0 = v0c)
-rows[["Hubble1929_creationist"]] <- list(X = matrix(h29$X[, 2], ncol = 1), y = h29$y, a = 1, v0 = v0c)
+hb <- designs[["Hubble"]]
+rows[["Hubble_creationist"]] <- list(X = matrix(hb$X[, 2], ncol = 1), y = hb$y, a = 1, v0 = v0c)
 ## RR redesign (HAP Table 4 four-category design)
 rr <- read.csv("dataset_story_data/RR-processed.csv")
 rr <- rr[!is.na(rr$dRGDP) & !is.na(rr$debtgdp), ]

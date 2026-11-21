@@ -17,7 +17,7 @@ an e-variable (`calibrate_pvalue`): by the layer-cake formula,
 Convention: Lean's `1 / (2 * √0) = 0`, so `calibrator 0 = 0` rather than `+∞`. This only makes
 the e-variable smaller, so validity is unaffected and no positivity hypothesis on `p` is needed.
 
-See `CALIBRATION.md`.
+
 -/
 
 open MeasureTheory Set

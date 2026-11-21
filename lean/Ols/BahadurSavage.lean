@@ -28,7 +28,7 @@ so that the mixture has mean zero. The size constraint applies to the mixture, w
 `(1-p)·P`; letting `p → 0⁺` gives the bound at `P`. For `n` observations the product of the
 mixtures dominates `(1-p)ⁿ` times the product of `P` (proved by induction via Tonelli).
 
-See `BAHADUR_SAVAGE.md` for the full proof plan and the working protocol.
+
 -/
 
 open MeasureTheory Filter

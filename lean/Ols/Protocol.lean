@@ -20,7 +20,6 @@ every `c > 0`, the payout exceeds `c` with probability at most `1/c`.
 `twoPointBet` and `gridBet` instantiate the bounded-error class of the paper's Section 5 with
 the exact two-point e-variables of `Ols/BoundedError.lean` and their `±λ` grid average.
 
-See `PROTOCOL.md`, Milestone E.
 -/
 
 open MeasureTheory ProbabilityTheory Matrix BoundedError

@@ -23,7 +23,7 @@ the code can be lined up against the prose. Everything here is a wrapper over ex
   `gaussianReal μ₀ (σ²/n)` of the average, the sufficient statistic it depends on. The cross
   theorems relate the two via `mean Y`.
 
-See `PAPER_ALIGNMENT.md`.
+
 -/
 
 open MeasureTheory ProbabilityTheory
@@ -95,7 +95,7 @@ structure ValidEValue (n : ℕ) (μ₀ : ℝ) where
 
 /-- **Bahadur–Savage, e-value form.** A valid e-value for the mean has expectation at most `1`
 under *every* finite-mean distribution, whatever its mean: no bet against `H₀` has positive
-expected return under any alternative. (Expectation form; see `PROTOCOL_PROGRESS.md`.) -/
+expected return under any alternative. -/
 theorem bahadur_savage_evalue {n : ℕ} {μ₀ : ℝ} (E : ValidEValue n μ₀) (F : Distribution) :
     F.expect E.value ≤ 1 := by
   have hvalid : ∀ Q : Measure ℝ, IsProbabilityMeasure Q → Integrable id Q →

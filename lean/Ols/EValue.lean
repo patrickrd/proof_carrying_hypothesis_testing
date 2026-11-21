@@ -20,7 +20,7 @@ common base measure:
 * `posterior_antitone_in_evalue`, `posterior_ge_iff` — `π` is strictly decreasing in `E`, so a
   posterior near `1` and a large e-value cannot occur together ("no paradox").
 
-See `LINDLEY_EVALUE.md` for the context and the working protocol.
+
 -/
 
 open MeasureTheory

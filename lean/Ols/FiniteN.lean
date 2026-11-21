@@ -1661,7 +1661,7 @@ def cantelliVarianceEventBound (X : Matrix (Fin n) (Fin p) ℝ) (d : Fin n → �
     (a : Fin p → ℝ) (s_min s_max B₃ κ g θ : ℝ) : ℝ :=
   cantelliQBar X d a s_min s_max B₃ κ g θ / (1 + cantelliQBar X d a s_min s_max B₃ κ g θ)
 
-/-! ### Milestone A: Cantelli's inequality -/
+/-! ### Cantelli's inequality -/
 
 /-- `x ↦ x/(x + s)` is nondecreasing for `x ≥ 0`, `s > 0`. -/
 private lemma div_add_le_div_add {x x' s : ℝ} (hx : 0 ≤ x) (hxx : x ≤ x') (hs : 0 < s) :
@@ -1725,7 +1725,7 @@ lemma measureReal_le_cantelli {W : Ω → ℝ} (hW : MemLp W 2 P) {m c V : ℝ}
           rw [hb_def]
           field_simp
 
-/-! ### Milestone B: the mean gap -/
+/-! ### The mean gap -/
 
 /-- `E ν̂ − θν ≥ ρ² + a₋(θ)`. -/
 lemma FiniteSampleBundle.integral_hcVar_sub_ge (A : FiniteSampleBundle P X y) {θ : ℝ} :
@@ -1748,7 +1748,7 @@ lemma FiniteSampleBundle.integral_hcVar_sub_ge (A : FiniteSampleBundle P X y) {�
       _ ≤ cantelliC X d a θ j * centralMoment (y j) 2 P :=
           mul_le_mul_of_nonpos_left (A.hvar_ub j) h.le
 
-/-! ### Milestone C: `‖u‖² ≤ g·ρ²` -/
+/-! ### `‖u‖² ≤ g·ρ²` -/
 
 omit [IsProbabilityMeasure P] in
 /-- `‖u‖² ≤ g·ρ²` for any bound `g` on the weights. -/
@@ -1772,7 +1772,7 @@ lemma sqrt_normSq_hcU_le_gmax (hX_inv : IsUnit (Xᵀ * X).det) (hd : ∀ i, 1 �
   rw [← Real.sqrt_mul' _ (hcRho_nonneg hd)]
   exact Real.sqrt_le_sqrt (normSq_hcU_le_gmax hX_inv hd hg)
 
-/-! ### Milestone D: the variance bound with explicit `ρ` -/
+/-! ### The variance bound with explicit `ρ` -/
 
 omit [IsProbabilityMeasure P] in
 /-- `0 ≤ B₃` once there is an observation. -/
@@ -1869,7 +1869,7 @@ theorem FiniteSampleBundle.variance_hcVar_le_cantelli (A : FiniteSampleBundle P 
     exact mul_le_mul_of_nonneg_left (sqrt_normSq_hcU_le_gmax A.hX_inv hd hg) (Real.sqrt_nonneg _)
   nlinarith [h1, h2, h3, h4]
 
-/-! ### Milestone E: the per-term maxima over `ρ²` -/
+/-! ### The per-term maxima over `ρ²` -/
 
 private lemma cantelli_e1 {V0 x am : ℝ} (hV0 : 0 ≤ V0) (hx : 0 ≤ x) (ham : 0 < am) :
     V0 ≤ V0 / am ^ 2 * (x + am) ^ 2 := by
@@ -1901,7 +1901,7 @@ private lemma cantelli_e3 {x am : ℝ} (hx : 0 ≤ x) (ham : 0 < am) :
   have h3 : 0 < √3 := by positivity
   nlinarith [mul_le_mul_of_nonneg_left key (by positivity : (0 : ℝ) ≤ 3 * √3)]
 
-/-! ### Milestone F: the variance-event bound -/
+/-! ### The variance-event bound -/
 
 omit [IsProbabilityMeasure P] in
 /-- `q̄ ≥ 0`. -/
@@ -1976,7 +1976,7 @@ theorem FiniteSampleBundle.cantelli_variance_event_le (A : FiniteSampleBundle P 
   have hgap2 : gap ^ 2 ≠ 0 := by positivity
   rw [show q * gap ^ 2 + gap ^ 2 = (1 + q) * gap ^ 2 by ring, mul_div_mul_right _ _ hgap2]
 
-/-! ### Milestone G: the tail theorems -/
+/-! ### The tail theorems -/
 
 /-- **One-sided tail, Cantelli route.** For `t > 0`, `θ > 0` with `a₋(θ) > 0`:
 `P(T > t) ≤ (1 − Φ(t√θ)) + η(t√θ) + q̄/(1 + q̄)`. No leverage condition, no
@@ -2080,7 +2080,7 @@ theorem finiteN_tail_twoSided_cantelli' (A : FiniteSampleBundle P X y) (hd : ∀
   have h := finiteN_tail_twoSided_cantelli A hd ha hη ht hθ0 hg hA
   linarith
 
-/-! ### Milestone H: HC3 needs no condition at all -/
+/-! ### HC3 needs no condition -/
 
 omit [IsProbabilityMeasure P] in
 /-- The `i = j` term of the Gram sum: `wⱼ(1 − hⱼ)² ≤ Qⱼⱼ`. -/

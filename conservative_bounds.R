@@ -1,10 +1,10 @@
-# conservative_bounds.R -- the <2026-09-16> rework (instruction set):
-#  * Group B (Hoeffding/Bernstein/Bennett): NEW, very conservative declared bounds
-#    (roughly double the earlier s_max; B with a physical/contextual argument), per dataset.
+# conservative_bounds.R -- conservative declared bounds, best-chance normal approximation, mixture e-values:
+#  * Group B (Hoeffding/Bernstein/Bennett): very conservative declared bounds
+#    (B from a physical or contextual argument), per dataset.
 #  * Normal approximation: BEST-CHANCE instantiation for every dataset: equal variances,
 #    Gaussian moment ratios (kappa=3, b3=sqrt(8/pi)), best published BE constants, worst
-#    case over |r_i| <= sigma/2. (Goal 1: show the route uncompetitive even at its best.)
-#  * MC column: NOT recomputed here (goal 2 uses dataset_ceilings.csv, same class).
+#    case over |r_i| <= sigma/2.
+#  * MC column: not computed here (see mc_search/).
 #  * E-values (option b): MIXTURE over a declared, data-independent grid: for each method,
 #    lambda_j = exponent optimiser at target u_j = z_j * scale, z_j = 0.5*1.25^(0:24)
 #    (25 geometric points, ~0.5 to 105), both signs, equal weights 1/50. Valid e-value:
@@ -17,10 +17,10 @@ suppressMessages(library(medicaldata))
 source("dataset_bounds.R")                        # certified(), hc0_t
 
 ## NEW conservative declared bounds (response units)
-smax <- c(cars=35, hubble_teach=500, Hubble1929=500, Galton_slope0=4.5, Galton_slope1=4.5,
+smax <- c(cars=35, Hubble=500, Galton_slope0=4.5, Galton_slope1=4.5,
           Boston_nox=10, Mincer_educ=0.9, CardKrueger=18, ReinhartRogoff=6,
           GISTEMP=0.25, Moore=1.5, Chinchilla=0.2)
-Bbig <- c(cars=175, hubble_teach=2000, Hubble1929=2000, Galton_slope0=18, Galton_slope1=18,
+Bbig <- c(cars=175, Hubble=2000, Galton_slope0=18, Galton_slope1=18,
           Boston_nox=45, Mincer_educ=3.6, CardKrueger=70, ReinhartRogoff=30,
           GISTEMP=1.0, Moore=6, Chinchilla=1.0)
 
@@ -66,10 +66,10 @@ row_out <- function(nm, X, y, a, s, B, reported, mc){
 
 ## MC column: goal-2 class (equal variances, Gaussian ratios, |r|<=sigma/2) from
 ## dataset_ceilings.csv: max over the two searched variants (both lie inside the class).
-mcv <- c(cars=4.45e-5, hubble_teach=1.75e-6, Hubble1929=1.02e-2, Galton_slope0=NA,
+mcv <- c(cars=4.45e-5, Hubble=1.75e-6, Galton_slope0=NA,
   Galton_slope1=NA, Boston_nox=5.27e-5, Mincer_educ=NA, CardKrueger=4.53e-2,
   ReinhartRogoff=3.71e-4, GISTEMP=NA, Moore=NA, Chinchilla=NA)  # NA = below MC resolution
-rep_p<-setNames(rep(NA_real_, 12), c("cars", "hubble_teach", "Hubble1929", "Galton_slope0", "Galton_slope1", "Boston_nox", "Mincer_educ", "CardKrueger", "ReinhartRogoff", "GISTEMP", "Moore", "Chinchilla"))  # reported p-values are not computed here; see README
+rep_p<-setNames(rep(NA_real_, 11), c("cars", "Hubble", "Galton_slope0", "Galton_slope1", "Boston_nox", "Mincer_educ", "CardKrueger", "ReinhartRogoff", "GISTEMP", "Moore", "Chinchilla"))  # reported p-values are not computed here; see README
 
 out<-data.frame()
 for(nm in names(smax)){ D<-designs[[nm]]

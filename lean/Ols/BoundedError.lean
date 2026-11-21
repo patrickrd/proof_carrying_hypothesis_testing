@@ -26,13 +26,12 @@ sub-gamma MGF bound, proved here (Mathlib has no Bernstein/Bennett at present). 
 bound rests on the elementary pointwise inequality `(3 - y) exp y ≤ 3 + 2y + y²/2`, valid for
 every real `y`, proved by two monotonicity passes (its second derivative is
 `1 - (1 - y) exp y ≥ 0`, a rearrangement of `1 - y ≤ exp (-y)`); no power series is needed.
-
-Milestone C connects this to the OLS contrast: with `γ = olsWeights X a` and
+Connection to the OLS contrast: with `γ = olsWeights X a` and
 `ε = centredErr P y`, the numerator `aᵀ(β̂ − β⋆) = contrastDiff P X y a` (see `Ols/FiniteN.lean`)
 is exactly `wsum γ ε`, so `hoeffding_contrast` / `bernstein_contrast` are certified p-values for a
 regression coefficient under declared error bounds.
 
-See `BOUNDED_ERROR.md` for the full proof plan and the working protocol.
+
 -/
 
 open MeasureTheory ProbabilityTheory Real

@@ -17,7 +17,7 @@ most `1`. Three closure properties, none of which needs any dependence assumptio
 * `IsEVariable.of_le` — rounding an e-variable downward preserves validity;
 * `IsEVariable.markov` — `P(e ≥ c) ≤ 1/c`, the conversion of an e-value into a p-value.
 
-See `PROTOCOL.md`.
+
 -/
 
 open MeasureTheory

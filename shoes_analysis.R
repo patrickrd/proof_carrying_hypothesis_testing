@@ -2,14 +2,14 @@
 # public data release (github.com/PantheonPlusSH0ES/DataRelease, SH0ES_Data), then refit as
 # diagonal-weighted least squares (independent errors with the quoted variances) and assess
 # the certified bound for the H0 contrast against Planck.
-# The three FITS matrices (y 3492, L 3492x47, C 3492x3492; allc via git-lfs, 48 MB) are kept
-# outside the synced folder; set `scr` to their location.
+# The three FITS matrices (y 3492, L 3492x47, C 3492x3492; allc via git-lfs, 48 MB) are not
+# included; set `scr` to their location.
 # Download (allc via git-lfs media URL):
 #   BASE=https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/main/SH0ES_Data
 #   curl -sL $BASE/ally_shoes_ceph_topantheonwt6.0_112221.fits -o ally.fits    (similarly alll)
 #   curl -sL https://media.githubusercontent.com/media/PantheonPlusSH0ES/DataRelease/main/SH0ES_Data/allc_shoes_ceph_topantheonwt6.0_112221.fits -o allc.fits
 scr <- path.expand("~/temp/shoes_data/")
-source("~/Documents/svn/wps/lean_blog/dataset_bounds.R")
+source("dataset_bounds.R")
 
 read_fits <- function(f) {
   con <- file(f, "rb"); hdr <- character(0)
