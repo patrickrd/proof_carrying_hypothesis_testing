@@ -2,7 +2,7 @@
 
 **This code is substantially AI-generated and not yet human-audited.** The human-audited base is at https://github.com/lean-statistics/linear-model-lean; the code here will migrate there when the audit is done.
 
-Paper: Rubin-Delanchy and Jones, "Proof-carrying hypothesis testing: certified statistical inference by AI", `PCHT.pdf` in this repository.
+Paper: Rubin-Delanchy and Jones, "Proof-carrying hypothesis testing: certified statistical inference with AI", `PCHT.pdf` in this repository.
 
 ## Contents
 - `PCHT.pdf`: the paper.
